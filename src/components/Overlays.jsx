@@ -65,10 +65,11 @@ export function Popups() {
 }
 
 const ADS = [
-  { h: 'عندك طلب معلّق؟ جرّب Pending Forever Express!', b: 'ننجز طلبك خلال 2 سنة فقط. الاشتراك بـ 5 دولارات شهرياً، وتتأخر الخدمة مرة وحدة مجاناً.', cta: 'اشترك الآن' },
-  { h: 'مبروك! اخترت لتجربة Pending Forever PREMIUM', b: 'تحتاج فقط 3 خطوات: أدخل بريدك، أكّد إنك لست روبوتاً، واستنى.', cta: 'ابدأ الآن' },
-  { h: 'طلبك وصل 97% من المعالجة!', b: 'ابدأ الطلب من جديد لتحصل على نسبة 100%. (تنطبق الشروط)', cta: 'ابدأ من جديد' },
-  { h: 'Pending Forever Plus: الأسرع في العالم', b: 'مو أسرع من الانتظار، بس أغلى منه. اشتر الآن قبل ما تفوتك الفرصة.', cta: 'اشتر الآن' },
+  { h: 'Pending Forever: أفضل بوابة حكومية في العالم!', b: 'حسب تقييمنا نحن، وهو التقييم الوحيد اللي يهمنا. ادخل الآن وشوف الفرق.', cta: 'جرّبها الآن' },
+  { h: 'تقييم 5 نجوم من 3 أشخاص (فريقنا)!', b: 'لا تفوّت الفرصة. انضم لعائلة Pending Forever اليوم وخلّي الانتظار يصير عادة.', cta: 'انضم الآن' },
+  { h: 'أسرع موقع خدمات بالعالم!', b: 'ما نعرف أسرع من ماذا، بس نضمن إنه أسرع من طلبك. اضغط بسرعة قبل ما يخلص العرض.', cta: 'اضغط بسرعة!!' },
+  { h: 'مبروك! فزت بالانتظار الأبدي المجاني', b: 'عرض محدود: انتظر بدون توقف. لا تغلق الصفحة، ما تستاهل تفوتك.', cta: 'احصل على جائزتك' },
+  { h: 'Pending Forever هو المستقبل!', b: 'المستقبل كله في مكان واحد. وأنت متأخر عنه. بس لا تقلق، ننتظرك.', cta: 'انتظر معنا' },
 ];
 
 /** In-platform ads: they promote this same site. The close button is tiny and appears late. */
@@ -82,20 +83,20 @@ export function AdPopup() {
     let t1, t2;
     const cycle = () => {
       setShow(true); setCanClose(false); trigger('popups', 'Ad shown');
-      t1 = setTimeout(() => setCanClose(true), 5000);
+      t1 = setTimeout(() => setCanClose(true), 10000);
     };
-    const first = setTimeout(cycle, 6000);
-    const every = setInterval(() => { setI((n) => (n + 1) % ADS.length); cycle(); }, 22000);
+    const first = setTimeout(cycle, 2500);
+    const every = setInterval(() => { setI((n) => (n + 1) % ADS.length); cycle(); }, 9000);
     return () => { clearTimeout(first); clearInterval(every); clearTimeout(t1); clearTimeout(t2); };
   }, [isOn, trigger]);
   if (!isOn('popups') || !show) return null;
   const ad = ADS[i];
-  const next = () => { setI((n) => (n + 1) % ADS.length); setCanClose(false); setTimeout(() => setCanClose(true), 5000); };
+  const next = () => { setI((n) => (n + 1) % ADS.length); setCanClose(false); setTimeout(() => setCanClose(true), 10000); };
   return (
-    <div className="fixed top-24 left-4 z-50 w-72 bg-gradient-to-b from-yellow-300 to-red-500 text-black border-4 border-black shadow-2xl p-3 animate-pulse">
-      <p className="font-black text-lg leading-tight">{ad.h}</p>
+    <div className="fixed top-24 left-4 z-50 w-80 bg-gradient-to-b from-yellow-300 via-pink-400 to-red-600 text-black border-4 border-black shadow-2xl p-4 animate-bounce">
+      <p className="font-black text-xl leading-tight animate-pulse">{ad.h}</p>
       <p className="text-sm mt-1">{ad.b}</p>
-      <button onClick={next} className="mt-2 w-full bg-black text-yellow-300 font-black py-2 hover:scale-105 transition">{ad.cta} &gt;&gt;</button>
+      <button onClick={next} className="mt-2 w-full bg-black text-yellow-300 font-black py-3 text-lg hover:scale-110 hover:rotate-2 transition">{ad.cta} &gt;&gt;</button>
       {canClose
         ? <button onClick={() => setShow(false)} className="absolute top-0 left-0 text-[9px] bg-white text-black px-1">x</button>
         : <span className="absolute top-0 left-0 text-[9px] text-white/80 px-1">انتظر...</span>}
