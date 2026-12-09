@@ -23,6 +23,9 @@ export const BUGS = [
   { id: 'popups',         title: 'Cookie bar + survey + dead chat', fix: 'No interruptions' },
   { id: 'warnings',       title: 'Funny official warnings',     fix: 'Hidden' },
   { id: 'forced-wait',    title: 'Forced 4-second wait before every service', fix: 'Opens instantly' },
+  { id: 'zero-stats',      title: 'Stats show 0 registered users and 0 services', fix: 'Real counts shown' },
+  { id: 'dead-news',      title: '"Read more" leads nowhere', fix: 'News opens' },
+  { id: 'circular-help',  title: 'Login help sends you to a dead contact form', fix: 'Help works' },
   { id: 'chaos-banner',   title: 'Contradictory marquee banner', fix: 'Hidden' },
 ];
 

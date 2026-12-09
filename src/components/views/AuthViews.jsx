@@ -32,6 +32,7 @@ export function LoginView() {
       <Field label="كلمة المرور" error={err.p}><input type="password" className={inputCls} value={p} onChange={(e) => setP(e.target.value)} /></Field>
       <HumanCheck checked={human} onChange={setHuman} error={err.h} />
       <button className={btnCls}>دخول</button>
+      {isOn('circular-help') && <p className="text-xs mt-3 text-slate-600">إذا واجهت مشكلة في تسجيل الدخول، يرجى التواصل عبر <button type="button" className="underline" onClick={() => go('dead', { kind: 'maintenance', s: { ar: 'اتصل بنا' } })}>النموذج العام</button> (يتطلب تسجيل الدخول أولاً).</p>}
       <p className="text-sm mt-3">ليس لديك حساب؟ <button type="button" className="text-green-800 underline" onClick={() => go('register')}>سجّل الآن</button></p>
     </form>
   );
