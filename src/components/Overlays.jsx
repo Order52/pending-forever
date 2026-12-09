@@ -46,6 +46,7 @@ export function Popups() {
         </div>
       )}
       <AdPopup />
+      <AiNotice />
       {survey && <SurveyModal onClose={() => setSurvey(false)} />}
       <button onClick={() => setChat(!chat)} className="fixed bottom-16 left-4 z-30 bg-green-700 text-white rounded-full w-14 h-14 text-2xl shadow-lg" aria-label="الدعم">💬</button>
       {chat && (
@@ -100,6 +101,28 @@ export function AdPopup() {
       {canClose
         ? <button onClick={() => setShow(false)} className="absolute top-0 left-0 text-[9px] bg-white text-black px-1">x</button>
         : <span className="absolute top-0 left-0 text-[9px] text-white/80 px-1">انتظر...</span>}
+    </div>
+  );
+}
+
+/** Important-announcement pop-up shown on load (parody). */
+export function AiNotice() {
+  const { isOn, trigger } = useBugs();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!isOn('popups')) return;
+    const id = setTimeout(() => { setOpen(true); trigger('popups', 'AI notice shown'); }, 1500);
+    return () => clearTimeout(id);
+  }, [isOn, trigger]);
+  if (!isOn('popups') || !open) return null;
+  return (
+    <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+      <div className="bg-white border-t-8 border-red-600 p-6 w-full max-w-sm text-center shadow-2xl">
+        <p className="text-red-700 font-black text-xl mb-2">⚠ إعلان مهم</p>
+        <p className="font-bold text-lg mb-4">تم استخدام <span className="text-red-600 text-2xl">0</span> من الذكاء الاصطناعي في معالجة طلبك.</p>
+        <p className="text-xs text-slate-500 mb-4">الإجراء يتم يدوياً من قبل الموظف المختص. سيتم الرد خلال 3 إلى 5 سنوات.</p>
+        <button className="bg-green-800 text-white font-bold px-8 py-2" onClick={() => setOpen(false)}>موافق</button>
+      </div>
     </div>
   );
 }
