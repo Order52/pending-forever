@@ -54,17 +54,21 @@ const MENU = [
 function MenuItem({ item, close }) {
   const { go, openService } = useApp();
   const [open, setOpen] = useState(false);
+  const [tick, setTick] = useState(0);
+  // Hover toggles the submenu. Clicking the parent does nothing on purpose.
+  const hover = () => { setOpen((o) => !o); setTick((t) => t + 1); };
+  const leave = () => { setTimeout(() => setOpen(false), 120); };
   const click = () => {
-    if (item.children) return setOpen(!open);
+    if (item.children) return;
     close();
     if (item.svc) return openService(byId(item.svc));
     if (item.go === 'dead-contact') return go('dead', { kind: 'maintenance', s: { ar: 'اتصل بنا' } });
     go(item.go);
   };
   return (
-    <li>
+    <li onMouseEnter={item.children ? hover : undefined} onMouseLeave={item.children ? leave : undefined}>
       <button onClick={click} className="w-full text-right px-3 py-3 border-b border-green-800 hover:bg-green-800">
-        {item.children ? (open ? '▾ ' : '◂ ') : ''}{item.label}
+        {item.children ? <span key={tick} className="inline-block animate-bounce">{open ? '▴' : '▾'}</span> : null}{' '}{item.label}
       </button>
       {open && <ul className="pr-4 bg-green-950">{item.children.map((c) => <MenuItem key={c.label} item={c} close={close} />)}</ul>}
     </li>
@@ -84,7 +88,7 @@ export function Header() {
           : null}
         <button onClick={() => go('home')} className="flex items-center gap-3 text-right">
           <Crest />
-          <span><b className="block text-xl text-green-900">{t('siteName')} <span className="align-middle text-[10px] bg-red-700 text-white px-1.5 py-0.5 tracking-widest">HELL EDITION</span></b><span className="block text-sm font-bold text-yellow-700">Ministry of Everything · وزارة كل شيء</span><span className="text-xs text-slate-600">{t('portal')}</span></span>
+          <span><b className="block text-xl text-green-900">{t('siteName')}</b><span className="block text-sm font-bold text-yellow-700">Ministry of Everything · وزارة كل شيء</span><span className="text-xs text-slate-600">{t('portal')}</span></span>
         </button>
         <span className="flex-1" />
         {user ? (

@@ -45,6 +45,7 @@ export function Popups() {
           <button className="bg-yellow-500 text-black px-4 py-1 font-bold" onClick={() => setCookie(false)}>موافق</button>
         </div>
       )}
+      <AdPopup />
       {survey && <SurveyModal onClose={() => setSurvey(false)} />}
       <button onClick={() => setChat(!chat)} className="fixed bottom-16 left-4 z-30 bg-green-700 text-white rounded-full w-14 h-14 text-2xl shadow-lg" aria-label="الدعم">💬</button>
       {chat && (
@@ -60,6 +61,45 @@ export function Popups() {
         </div>
       )}
     </>
+  );
+}
+
+const ADS = [
+  { h: 'عندك طلب معلّق؟ جرّب Pending Forever Express!', b: 'ننجز طلبك خلال 2 سنة فقط. الاشتراك بـ 5 دولارات شهرياً، وتتأخر الخدمة مرة وحدة مجاناً.', cta: 'اشترك الآن' },
+  { h: 'مبروك! اخترت لتجربة Pending Forever PREMIUM', b: 'تحتاج فقط 3 خطوات: أدخل بريدك، أكّد إنك لست روبوتاً، واستنى.', cta: 'ابدأ الآن' },
+  { h: 'طلبك وصل 97% من المعالجة!', b: 'ابدأ الطلب من جديد لتحصل على نسبة 100%. (تنطبق الشروط)', cta: 'ابدأ من جديد' },
+  { h: 'Pending Forever Plus: الأسرع في العالم', b: 'مو أسرع من الانتظار، بس أغلى منه. اشتر الآن قبل ما تفوتك الفرصة.', cta: 'اشتر الآن' },
+];
+
+/** In-platform ads: they promote this same site. The close button is tiny and appears late. */
+export function AdPopup() {
+  const { isOn, trigger } = useBugs();
+  const [i, setI] = useState(0);
+  const [show, setShow] = useState(false);
+  const [canClose, setCanClose] = useState(false);
+  useEffect(() => {
+    if (!isOn('popups')) return;
+    let t1, t2;
+    const cycle = () => {
+      setShow(true); setCanClose(false); trigger('popups', 'Ad shown');
+      t1 = setTimeout(() => setCanClose(true), 5000);
+    };
+    const first = setTimeout(cycle, 6000);
+    const every = setInterval(() => { setI((n) => (n + 1) % ADS.length); cycle(); }, 22000);
+    return () => { clearTimeout(first); clearInterval(every); clearTimeout(t1); clearTimeout(t2); };
+  }, [isOn, trigger]);
+  if (!isOn('popups') || !show) return null;
+  const ad = ADS[i];
+  const next = () => { setI((n) => (n + 1) % ADS.length); setCanClose(false); setTimeout(() => setCanClose(true), 5000); };
+  return (
+    <div className="fixed top-24 left-4 z-50 w-72 bg-gradient-to-b from-yellow-300 to-red-500 text-black border-4 border-black shadow-2xl p-3 animate-pulse">
+      <p className="font-black text-lg leading-tight">{ad.h}</p>
+      <p className="text-sm mt-1">{ad.b}</p>
+      <button onClick={next} className="mt-2 w-full bg-black text-yellow-300 font-black py-2 hover:scale-105 transition">{ad.cta} &gt;&gt;</button>
+      {canClose
+        ? <button onClick={() => setShow(false)} className="absolute top-0 left-0 text-[9px] bg-white text-black px-1">x</button>
+        : <span className="absolute top-0 left-0 text-[9px] text-white/80 px-1">انتظر...</span>}
+    </div>
   );
 }
 
