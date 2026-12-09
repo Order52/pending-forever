@@ -88,7 +88,7 @@ export function Header() {
           : null}
         <button onClick={() => go('home')} className="flex items-center gap-3 text-right">
           <Crest />
-          <span><b className="block text-xl text-green-900">{t('siteName')}</b><span className="block text-sm font-bold text-yellow-700">Ministry of Everything · وزارة كل شيء</span><span className="text-xs text-slate-600">{t('portal')}</span></span>
+          <span><b className="block text-xl text-green-900">{t('siteName')}</b><span className="text-[10px] text-slate-300">{t('portal')}</span></span>
         </button>
         <span className="flex-1" />
         {user ? (

@@ -22,6 +22,7 @@ export const BUGS = [
   { id: 'office-hours',   title: 'Online service closed after 2 PM', fix: 'Available 24/7' },
   { id: 'popups',         title: 'Cookie bar + survey + dead chat', fix: 'No interruptions' },
   { id: 'warnings',       title: 'Funny official warnings',     fix: 'Hidden' },
+  { id: 'forced-wait',    title: 'Forced 4-second wait before every service', fix: 'Opens instantly' },
   { id: 'chaos-banner',   title: 'Contradictory marquee banner', fix: 'Hidden' },
 ];
 
