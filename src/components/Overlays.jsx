@@ -84,7 +84,7 @@ export function AdPopup() {
     let t1, t2;
     const cycle = () => {
       setShow(true); setCanClose(false); trigger('popups', 'Ad shown');
-      t1 = setTimeout(() => setCanClose(true), 10000);
+      t1 = setTimeout(() => setCanClose(true), 5000);
     };
     const first = setTimeout(cycle, 2500);
     const every = setInterval(() => { setI((n) => (n + 1) % ADS.length); cycle(); }, 9000);
@@ -92,15 +92,15 @@ export function AdPopup() {
   }, [isOn, trigger]);
   if (!isOn('popups') || !show) return null;
   const ad = ADS[i];
-  const next = () => { setI((n) => (n + 1) % ADS.length); setCanClose(false); setTimeout(() => setCanClose(true), 10000); };
+  const next = () => { setI((n) => (n + 1) % ADS.length); setCanClose(false); setTimeout(() => setCanClose(true), 5000); };
   return (
     <div className="fixed top-24 left-4 z-50 w-80 bg-gradient-to-b from-yellow-300 via-pink-400 to-red-600 text-black border-4 border-black shadow-2xl p-4 animate-bounce">
       <p className="font-black text-xl leading-tight animate-pulse">{ad.h}</p>
       <p className="text-sm mt-1">{ad.b}</p>
       <button onClick={next} className="mt-2 w-full bg-black text-yellow-300 font-black py-3 text-lg hover:scale-110 hover:rotate-2 transition">{ad.cta} &gt;&gt;</button>
       {canClose
-        ? <button onClick={() => setShow(false)} className="absolute top-0 left-0 text-[9px] bg-white text-black px-1">x</button>
-        : <span className="absolute top-0 left-0 text-[9px] text-white/80 px-1">انتظر...</span>}
+        ? <button onClick={() => setShow(false)} className="mt-2 w-full bg-white text-black font-bold py-1 text-sm">تخطي</button>
+        : <p className="mt-2 text-center text-sm font-bold text-black">تخطي خلال 5 ثواني...</p>}
     </div>
   );
 }
